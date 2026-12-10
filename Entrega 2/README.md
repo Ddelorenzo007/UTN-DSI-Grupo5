@@ -58,6 +58,28 @@ Una consecuencia de lo segundo es que un vehículo nuevo se guarda antes de vali
 - Cada atributo tiene su `getX()` y su `setX(x)`, y cada asociación su operación de navegación (`Conductor()`, `Cuenta()`, `Acceso()`, etc.) y su setter o `agregarX`.
 - Los setters del lado "muchos" de una asociación también agregan el objeto a la colección del otro extremo. Por ejemplo, `Acceso.setVehiculo(vehiculo)` llama a `vehiculo.agregarAcceso(self)`, de modo que el acceso queda registrado tanto en el vehículo como en el estacionamiento y se cuenta para los cupos.
 
+### 2.4 Getters y setters
+
+Para no ocupar tanto espacio en el diagrama, los getters y setters no se dibujaron en las clases. Quedan escritos en esta sección y siguen siendo parte del diseño.
+
+**Convención:**
+
+- Cada atributo tiene un `getX()` y un `setX(x)` que leen y asignan su valor. Por ejemplo, `Vehiculo.getPatente()` devuelve `self.patente` y `Vehiculo.setPatente(patente)` asigna `self.patente = patente`.
+- Cada asociación tiene una operación de navegación con el nombre de la clase destino o su rol (por ejemplo, `Vehiculo.Conductor()`) y una operación para establecerla: un `setX` si el extremo es `0..1` o `1`, o un `agregarX` si es `0..*`.
+- Los setters del lado "muchos" de una asociación también agregan el objeto a la colección del otro extremo. Por ejemplo, `Acceso.setVehiculo(vehiculo)` ejecuta `vehiculo.agregarAcceso(self)`.
+
+| Clase | Getters y setters de atributos | Operaciones de asociación |
+|---|---|---|
+| `Vehiculo` | `patente`, `tipo`, `marca`, `modelo`, `color`, `activo` | `Conductor()` / `setConductor`, `Restriccion()` / `setRestriccion`, `Acceso()` / `agregarAcceso`, `RegistroInvitado()` / `agregarRegistroInvitado` |
+| `Acceso` | `fechaHoraIngreso`, `fechaHoraEgreso`, `estado` | `Vehiculo()` / `setVehiculo`, `Estacionamiento()` / `setEstacionamiento`, `RegistroIngreso()` / `setRegistroIngreso`, `RegistroEgreso()` / `setRegistroEgreso`, `Transaccion()` / `setTransaccion`, `RegistroInvitado()` / `setRegistroInvitado` |
+| `RegistroInvitado` | `apellido`, `nombre`, `detalle` | `Vehiculo()` / `setVehiculo` |
+| `Transaccion` | `fechaHora`, `monto`, `tipo`, `estado`, `montoExtra` | `Cuenta()` / `setCuenta`, `Tarifa()` / `setTarifa` |
+| `Cuenta` | `saldoActual` | `Usuario()` / `setUsuario`, `Transaccion()` / `agregarTransaccion` |
+| `Tarifa` | `monto`, `vigenciaDesde`, `vigenciaHasta` | — |
+| `Estacionamiento` | `nombre`, `capacidadAutos`, `capacidadMotos`, `horaApertura`, `horaCierre`, `cerradoManual` | `Acceso()` / `agregarAcceso` |
+| `Usuario` | `nombre`, `apellido`, `email`, `passwordHash`, `dni`, `rol`, `estado` | `Cuenta()` / `setCuenta`, `Vehiculo()` / `agregarVehiculo` |
+| `Restriccion` | `nivel`, `motivo`, `fechaHora` | `Usuario()` / `setUsuario` |
+
 ---
 
 ## 3. Decisiones de diseño y supuestos
