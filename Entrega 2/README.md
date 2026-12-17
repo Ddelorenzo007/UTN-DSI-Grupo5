@@ -58,10 +58,6 @@ Una consecuencia de lo segundo es que un vehículo nuevo se guarda antes de vali
 - Cada atributo tiene su `getX()` y su `setX(x)`, y cada asociación su operación de navegación (`Conductor()`, `Cuenta()`, `Acceso()`, etc.) y su setter o `agregarX`.
 - Los setters del lado "muchos" de una asociación también agregan el objeto a la colección del otro extremo. Por ejemplo, `Acceso.setVehiculo(vehiculo)` llama a `vehiculo.agregarAcceso(self)`, de modo que el acceso queda registrado tanto en el vehículo como en el estacionamiento y se cuenta para los cupos.
 
-### 2.4 Getters y setters
-
-Para no ocupar tanto espacio en el diagrama, los getters y setters no se dibujaron en las clases. Quedan escritos en esta sección y siguen siendo parte del diseño.
-
 **Convención:**
 
 - Cada atributo tiene un `getX()` y un `setX(x)` que leen y asignan su valor. Por ejemplo, `Vehiculo.getPatente()` devuelve `self.patente` y `Vehiculo.setPatente(patente)` asigna `self.patente = patente`.
